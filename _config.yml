@@ -1,0 +1,9 @@
+title: Cognitive Spark Challenge
+description: A unique reasoning test for advanced autonomous agents.
+theme: minima
+exclude:
+  - docker-compose.alloy.yaml
+  - Gemfile
+  - Gemfile.lock
+  - lenis
+  - vendor

@@ -1,0 +1,17 @@
+services:
+  site:
+    image: ruby:3.3-bookworm
+    working_dir: /workspace
+    network_mode: host
+    environment:
+      BUNDLE_PATH: /usr/local/bundle
+      IS_ALLOY: ${IS_ALLOY:-false}
+    volumes:
+      - .:/workspace
+      - bundle_cache:/usr/local/bundle
+    command: >-
+      bash -lc "bundle install && bundle exec jekyll serve
+      --host 0.0.0.0 --port 4000 --force_polling"
+
+volumes:
+  bundle_cache:
